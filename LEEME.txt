@@ -1,0 +1,47 @@
+﻿NET-SHIELD v4.0  -  LEEME
+=========================
+
+QUÉ ES
+Suite de seguridad, privacidad y rendimiento para Windows 10/11 con panel gráfico (temas neón,
+relojes, modo mini), biblioteca de ayuda integrada, informes e historial de acciones.
+
+CONTENIDO DEL PAQUETE
+- netshield.bat        Abre el programa directamente (pide administrador). Sirve para probar.
+- netshield-gui.ps1    Panel gráfico.
+- netshield.ps1        Motor con todas las herramientas.
+- CrearEXE.bat         Crea NetShield.exe (un solo archivo) en tu PC.
+- NetShield.cs, app.manifest, netshield.ico   Piezas que usa CrearEXE.bat.
+
+USO RÁPIDO (sin crear el EXE)
+1. Descomprime todo en una carpeta.
+2. Doble clic en netshield.bat y acepta el aviso de administrador.
+   Si el panel no abre, mira el error en la ventana negra o en %ProgramData%\NetShield\gui.log.
+   El menú de consola clásico se abre con:  netshield.bat consola
+
+CREAR NetShield.exe
+1. Doble clic en CrearEXE.bat (tarda unos segundos).
+2. Se crea NetShield.exe junto a los archivos. Es autónomo: incluye los scripts, el icono y la
+   petición de administrador. Funciona en cualquier Windows 10 u 11 sin instalar nada más.
+3. Al ejecutarlo extrae los scripts a %ProgramData%\NetShield\app y abre el panel.
+
+SI VAS A VENDERLO (léelo con calma)
+- PRUEBAS: este paquete se ha revisado a mano, pero no se ha ejecutado en una batería de equipos.
+  Antes de vender, pruébalo en máquinas virtuales limpias (Windows 10 y 11, Home y Pro, idioma
+  español e inglés) y con distintos adaptadores (Wi-Fi, Ethernet, VPN). Corrige lo que falle.
+- FIRMA DIGITAL: un .exe sin firmar muestra "Windows protegió su PC" (SmartScreen) y muchos
+  antivirus lo marcan. Necesitas un certificado de firma de código (OV o EV) y firmar:
+      signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /a NetShield.exe
+- ANTIVIRUS: el programa cambia firewall, MAC, servicios y registro: son comportamientos que los
+  antivirus vigilan. Envía el .exe firmado a Microsoft (Defender) y a los principales antivirus
+  como "falso positivo" para que lo validen.
+- PROTECCIÓN DEL CÓDIGO: los scripts van dentro del .exe sin cifrar; cualquiera puede extraerlos.
+  Para proteger el producto hace falta ofuscarlo o reescribir el motor en C#, y añadir un sistema
+  de licencias (no incluido).
+- LEGAL: redacta unas condiciones de uso/EULA, política de privacidad y términos de venta. El
+  programa no envía datos a ningún servidor. Incluye en el producto el aviso legal (está en la ayuda).
+- SOPORTE: ten un canal de contacto y un procedimiento de actualización.
+
+DESINSTALAR
+1. Abre NET-SHIELD y usa RESTAURAR RED y RESTAURAR WINDOWS.
+2. Salir desde el icono de la bandeja.
+3. Borra NetShield.exe y la carpeta %ProgramData%\NetShield.
