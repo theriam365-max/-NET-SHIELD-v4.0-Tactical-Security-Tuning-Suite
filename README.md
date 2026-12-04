@@ -1,4 +1,5 @@
 # 🛡️ NET-SHIELD v4.0 // Tactical Security & Tuning Suite
+🌐 **Web oficial y guía visual:** [https://lovable.app](https://lovable.app)
 
 Herramienta gratuita y de código abierto para Windows enfocada en el monitoreo de red, privacidad, seguridad básica y optimización del sistema.
 
